@@ -1,26 +1,139 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@theme {
+  --color-void: #0a0a0c;
+  --color-void-deep: #050506;
+  --color-paper: #eeece6;
+  --color-paper-dim: #8b8d93;
+  --color-line: rgba(238, 236, 230, 0.09);
+  --color-line-strong: rgba(238, 236, 230, 0.18);
+  --color-signal: #b9ff3f;
+  --color-signal-dim: #7fb62b;
+  --color-depth: #4d7cff;
+  --color-ember: #ff5a36;
+
+  /* shadcn-style semantic tokens, mapped onto the palette above so
+     components authored against shadcn conventions drop in cleanly. */
+  --color-background: var(--color-void);
+  --color-foreground: var(--color-paper);
+  --color-card: var(--color-void-deep);
+  --color-card-foreground: var(--color-paper);
+  --color-muted: color-mix(in srgb, var(--color-paper) 6%, var(--color-void));
+  --color-muted-foreground: var(--color-paper-dim);
+  --color-border: var(--color-line-strong);
+  --color-primary: var(--color-signal);
+  --color-primary-foreground: var(--color-void);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-bricolage);
+  --font-body: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-void);
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-void);
+  color: var(--color-paper);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-signal);
+  color: var(--color-void);
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--color-signal);
+  outline-offset: 3px;
+}
+
+/* Custom cursor: hide native cursor on fine-pointer devices only */
+@media (hover: hover) and (pointer: fine) {
+  .cursor-none-capable {
+    cursor: none;
+  }
+}
+
+.custom-cursor-root {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .custom-cursor-root {
+    display: block;
+  }
+}
+
+/* Copy/behavior that only makes sense with a real pointer vs. a touch. */
+.pointer-fine-only {
+  display: none;
+}
+.pointer-coarse-only {
+  display: inline;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pointer-fine-only {
+    display: inline;
+  }
+  .pointer-coarse-only {
+    display: none;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display), ui-sans-serif, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  letter-spacing: 0.04em;
+}
+
+/* thin scrollbar, dark */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-line-strong);
+}
+
+.noise-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
