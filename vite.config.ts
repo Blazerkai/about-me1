@@ -1,9 +1,9 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// GitHub Pages serves this site under /about-me1/; Vercel serves it from the
-// domain root. Vercel sets VERCEL=1 during its builds, so one config fits both.
-const BASE = process.env.VERCEL ? '/' : '/about-me1/';
+// Relative asset paths: the same build works at any host and any path
+// (Vercel's domain root, GitHub Pages under /about-me1/, a custom domain).
+const BASE = './';
 
 /**
  * Preloads Mona Sans, the face of the hero title. Without this it is only discovered after the
