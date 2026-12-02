@@ -1,0 +1,313 @@
+/*
+ * The landing page. A deep slag ground, the name set huge in bold capitals,
+ * three rim-lit glass forms behind it (the WebGL world), and the facts floating
+ * around the composition on hairline leaders. Lichen is the only colour.
+ */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  overflow: clip;
+  padding-top: var(--nav-h);
+}
+.hero:focus {
+  outline: none;
+}
+/* The ground: Volcanic Slag deepened toward the edges, with a breath of lichen
+   where the largest glass form sits (also the no-WebGL look). */
+/* section.hero: must out-rank the generic chapter-ground rule in base.css. */
+section.hero[data-tone]::before {
+  background:
+    radial-gradient(38% 42% at 63% 40%, rgb(196 227 38 / 0.07), transparent 70%),
+    radial-gradient(90% 80% at 60% 38%, #2c2c2c 0%, #1c1c1c 55%, #151515 100%);
+}
+
+/* Hidden until the opening hands over, so nothing flashes before its entrance. */
+.hero:not(.is-ready) .hero-name,
+.hero:not(.is-ready) .hero-stats,
+.hero:not(.is-ready) .hero-reveal {
+  opacity: 0;
+}
+
+/* ---------- The name (also flown in by the intro, so sizes are global) ---------- */
+.hero-name {
+  position: absolute;
+  inset: calc(var(--nav-h) + 9vh) 0 auto 0;
+  padding-inline: var(--gutter);
+  pointer-events: none;
+}
+.hero-name-inner {
+  display: grid;
+}
+.hero-line {
+  display: block;
+  width: max-content;
+  font-weight: 760;
+  font-stretch: 118%;
+  letter-spacing: -0.05em;
+  line-height: 0.84;
+  text-transform: uppercase;
+  transform-origin: 0% 100%;
+  will-change: transform;
+}
+.hero-line-1 {
+  font-size: clamp(3.4rem, 14.2vw, 16rem);
+}
+.hero-line-2 {
+  justify-self: end;
+  margin-top: 0.06em;
+  margin-right: 0.04em;
+  font-size: clamp(2.6rem, 10.4vw, 12rem);
+}
+/* SplitText masks: give glyphs room so the tight line-height never clips them. */
+.hero-line > div {
+  padding-block: 0.1em;
+  margin-block: -0.1em;
+}
+
+/* ---------- Floating facts ---------- */
+.hero-stats {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hero-stat {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.hero-stat-rule {
+  width: clamp(36px, 5vw, 84px);
+  height: 1px;
+  background: var(--text-3);
+  transform-origin: left center;
+}
+.hero-stat-body {
+  display: grid;
+  gap: 2px;
+}
+.hero-stat-value {
+  font-weight: 380;
+  font-size: clamp(1.8rem, 2.6vw, 2.6rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.hero-stat-label {
+  color: var(--text-2);
+  font-size: 0.78rem;
+}
+/* The first figure carries the lichen. */
+.hero-stat-1 .hero-stat-value {
+  color: var(--accent-text);
+}
+/* Left-hand facts point their leader inward, toward the composition. */
+.hero-stat-1,
+.hero-stat-4 {
+  flex-direction: row-reverse;
+}
+.hero-stat-1 .hero-stat-rule,
+.hero-stat-4 .hero-stat-rule {
+  transform-origin: right center;
+}
+.hero-stat-1 {
+  left: var(--gutter);
+  top: 47%;
+}
+.hero-stat-2 {
+  right: calc(var(--gutter) + 2vw);
+  top: calc(var(--nav-h) + 4vh);
+}
+.hero-stat-3 {
+  right: calc(var(--gutter) + 15vw);
+  top: 69%;
+}
+.hero-stat-4 {
+  left: 31vw;
+  top: 63%;
+}
+
+/* ---------- Copy, actions, and what is being built now ---------- */
+.hero-copy {
+  position: absolute;
+  left: var(--gutter);
+  bottom: clamp(28px, 7vh, 72px);
+  display: grid;
+  gap: 12px;
+  width: min(330px, 26vw);
+}
+.hero-roles {
+  color: var(--text-3);
+  font-size: 0.64rem;
+  line-height: 1.7;
+}
+.hero-intro {
+  color: var(--text-2);
+  font-size: 0.98rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* A glass capsule holding both actions, like a control rather than two buttons. */
+.hero-actions {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(28px, 7vh, 72px);
+  translate: -50% 0;
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+}
+.hero-action {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-weight: 550;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  color: var(--text-2);
+  transition: color 0.3s, background-color 0.35s var(--ease-out);
+}
+.hero-action:hover {
+  color: var(--text);
+  background: rgb(235 236 238 / 0.08);
+}
+.hero-action-primary {
+  background: var(--lichen);
+  color: var(--slag);
+}
+.hero-action-primary:hover {
+  background: var(--ice);
+  color: var(--slag);
+}
+.hero-action:active {
+  scale: 0.97;
+}
+
+.hero-now {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(28px, 7vh, 72px);
+  display: grid;
+  gap: 8px;
+  width: min(320px, 24vw);
+}
+.hero-now .mono {
+  color: var(--text-3);
+  font-size: 0.64rem;
+}
+.hero-now-text {
+  color: var(--text-2);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.hero-now-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  font-weight: 600;
+  font-size: 0.88rem;
+  border-bottom: 1px solid var(--line-strong);
+  transition: border-color 0.3s, color 0.3s;
+}
+.hero-now-link:hover {
+  color: var(--accent-text);
+  border-color: var(--accent-text);
+}
+
+/* Shared primary button (used by other sections). */
+.pill-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  padding: 0 22px 0 24px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  transition: color 0.45s var(--ease-out);
+}
+.pill-btn::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  border-radius: 50% 50% 0 0 / 60% 60% 0 0;
+  background: var(--accent);
+  translate: 0 102%;
+  transition: translate 0.6s var(--ease-out), border-radius 0.6s var(--ease-out);
+}
+.pill-btn:hover {
+  color: var(--accent-ink);
+}
+.pill-btn:hover::before {
+  translate: 0 0;
+  border-radius: 0;
+}
+.pill-btn:active {
+  scale: 0.97;
+}
+
+/* ---------- Phones and small tablets: a stacked composition ---------- */
+@media (max-width: 899px) {
+  .hero {
+    display: grid;
+    align-content: start;
+    gap: 26px;
+    padding: calc(var(--nav-h) + 6vh) var(--gutter) 40px;
+  }
+  .hero-name,
+  .hero-stats,
+  .hero-copy,
+  .hero-actions,
+  .hero-now,
+  .hero-stat {
+    position: relative;
+    inset: auto;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    translate: none;
+    width: auto;
+  }
+  .hero-name {
+    padding: 0;
+    min-height: 46svh;
+  }
+  .hero-line-1 {
+    font-stretch: 100%;
+    font-size: 17.4vw;
+  }
+  .hero-line-2 {
+    font-stretch: 100%;
+    font-size: 13vw;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 12px;
+  }
+  .hero-stat,
+  .hero-stat-1,
+  .hero-stat-4 {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .hero-stat-rule {
+    width: 28px;
+  }
+  .hero-actions {
+    justify-self: start;
+  }
+}

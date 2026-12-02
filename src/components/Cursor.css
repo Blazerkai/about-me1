@@ -1,0 +1,72 @@
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  will-change: transform;
+}
+.cursor-dot.is-visible,
+.cursor-ring.is-visible {
+  opacity: 1;
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--text);
+}
+.cursor-dot[data-mode='link'],
+.cursor-dot[data-mode='view'] {
+  opacity: 0;
+}
+
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  display: grid;
+  place-items: center;
+}
+.cursor-body {
+  position: absolute;
+  inset: 0;
+}
+.cursor-body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--text) 45%, transparent);
+  transition: transform 0.45s var(--ease-out), background-color 0.3s, border-color 0.3s;
+}
+.cursor-ring[data-mode='link'] .cursor-body::before {
+  transform: scale(1.5);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.cursor-ring[data-mode='view'] .cursor-body::before {
+  transform: scale(2.8);
+  border-color: transparent;
+  background: var(--text);
+}
+.cursor-ring.is-down .cursor-body::before {
+  transform: scale(0.8);
+}
+
+.cursor-label {
+  position: relative;
+  font-size: 0.6rem;
+  color: var(--bg);
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.cursor-ring[data-mode='view'] .cursor-label {
+  opacity: 1;
+}

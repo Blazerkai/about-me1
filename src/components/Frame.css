@@ -1,0 +1,100 @@
+.frame,
+.frame-ruler {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .frame {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-world);
+    pointer-events: none;
+    opacity: 0;
+  }
+  .frame.is-on,
+  .frame-ruler.is-on {
+    opacity: 1;
+  }
+
+  /* Column grid on the same box as .container, so content lands on the lines. */
+  .frame-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    width: 100%;
+    max-width: var(--max);
+    height: 100%;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .frame-col {
+    border-left: 1px solid color-mix(in srgb, var(--text) 6%, transparent);
+    transform-origin: top;
+  }
+  .frame-col:last-child {
+    border-right: 1px solid color-mix(in srgb, var(--text) 6%, transparent);
+  }
+
+  /* Scroll ruler. */
+  .frame-ruler {
+    display: block;
+    opacity: 0;
+    position: fixed;
+    top: 50%;
+    right: clamp(10px, 1.2vw, 18px);
+    z-index: calc(var(--z-nav) - 1);
+    width: 14px;
+    height: 44vh;
+    translate: 0 -50%;
+  }
+  .frame-ticks {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 5px;
+    background: repeating-linear-gradient(to bottom, var(--line-strong) 0 1px, transparent 1px 9px);
+  }
+  .frame-mark {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 1px;
+    background: var(--text-3);
+    transform-origin: right;
+  }
+  .frame-head {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 20px;
+    height: 1px;
+    background: var(--accent);
+    will-change: transform;
+  }
+  .frame-read {
+    position: absolute;
+    right: 30px;
+    top: -0.75em;
+    display: grid;
+    justify-items: end;
+    gap: 2px;
+    color: var(--text-3);
+    font-size: 0.58rem;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .frame-read b {
+    font-weight: inherit;
+    color: var(--text-2);
+  }
+}
+
+/* The landing page is a composition of its own: the ruler waits until you leave it. */
+@media (min-width: 900px) {
+  .frame-ruler {
+    transition: opacity 0.5s var(--ease-out);
+  }
+  html[data-section='hero'] .frame-ruler {
+    opacity: 0 !important;
+  }
+}

@@ -1,0 +1,244 @@
+.contact {
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto auto auto;
+  grid-template-columns: minmax(0, 1fr);
+  padding-top: clamp(120px, 24vh, 260px);
+}
+.contact:focus {
+  outline: none;
+}
+
+.finale {
+  display: grid;
+  align-content: start;
+  gap: clamp(24px, 4vh, 40px);
+}
+.finale-title {
+  display: grid;
+  font-weight: 760;
+  font-stretch: 125%;
+  font-size: clamp(2.2rem, 11.5vw, 13rem);
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+.finale-line {
+  display: block;
+}
+.finale-line > div {
+  padding-block: 0.08em;
+  margin-block: -0.08em;
+}
+.finale-line-accent {
+  /* Echoes the hero's outlined surname: chapter-coloured fill, slag edge. */
+  color: var(--bg);
+  -webkit-text-stroke: 2px var(--text);
+  paint-order: stroke fill;
+}
+.contact-lede {
+  max-width: 40ch;
+  color: var(--text-2);
+  font-size: 1.1rem;
+}
+
+.contact-list {
+  display: grid;
+  border-top: 1px solid var(--line-strong);
+}
+.contact-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 18px;
+  padding: clamp(18px, 3vh, 28px) 4px;
+  border-bottom: 1px solid var(--line-strong);
+  overflow: hidden;
+  isolation: isolate;
+}
+.contact-row::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--accent-soft), transparent 70%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease-out);
+}
+.contact-row:hover::before,
+.contact-row:focus-visible::before {
+  transform: scaleX(1);
+}
+.contact-row-icon {
+  color: var(--text-3);
+  transition: color 0.3s;
+}
+.contact-row-label {
+  font-weight: 650;
+  font-stretch: 115%;
+  /* Mona Sans is variable on width: on hover the word itself stretches out. */
+  transition: font-stretch 0.7s var(--ease-out), letter-spacing 0.7s var(--ease-out);
+  font-size: clamp(1.5rem, 3.4vw, 3rem);
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.contact-row-handle {
+  color: var(--text-2);
+}
+.contact-row-arrow {
+  transition: transform 0.5s var(--ease-out), color 0.3s;
+}
+.contact-row:hover .contact-row-arrow {
+  transform: rotate(45deg);
+  color: var(--accent-text);
+}
+.contact-row:hover .contact-row-label,
+.contact-row:focus-visible .contact-row-label {
+  font-stretch: 128%;
+  letter-spacing: -0.02em;
+}
+.contact-row:hover .contact-row-icon {
+  color: var(--accent-text);
+}
+
+.contact-secondary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.contact-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--text-2);
+  font-size: 0.92rem;
+  transition: color 0.3s, border-color 0.3s;
+}
+.contact-chip:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+.contact-chip .mono {
+  font-size: 0.72rem;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+/* Left-aligned on the content edge: the finale's core holds the centre of frame. */
+.endcard {
+  display: grid;
+  justify-items: start;
+  padding: clamp(120px, 24vh, 260px) var(--gutter) clamp(48px, 10vh, 110px);
+}
+.endcard-card {
+  width: min(300px, 100%);
+  display: grid;
+  gap: 12px;
+}
+.endcard-label {
+  text-align: left;
+  color: var(--text);
+  font-size: 0.68rem;
+  letter-spacing: 0.42em;
+  margin-right: -0.42em;
+}
+.endcard-rule {
+  position: relative;
+  display: block;
+  height: 1px;
+  background: var(--line-strong);
+}
+.endcard-rule span {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: left;
+}
+.endcard-meta {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-3);
+  font-size: 0.62rem;
+}
+
+.exit-name {
+  padding-inline: calc(var(--gutter) - 0.04em);
+}
+.exit-name .hero-line {
+  will-change: auto;
+}
+.exit-name .hero-line > div {
+  padding-block: 0.08em;
+  margin-block: -0.08em;
+}
+
+.footer {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding-block: 56px 32px;
+  padding-right: calc(var(--gutter) + 72px); /* clear of the music player */
+  color: var(--text-3);
+  font-size: 0.85rem;
+}
+.footer a {
+  transition: color 0.3s;
+}
+.footer a:hover {
+  color: var(--text);
+}
+.footer-mid {
+  text-align: center;
+}
+.footer-top {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 899px) {
+  .contact-row {
+    grid-template-columns: auto 1fr auto;
+  }
+  .contact-row-handle {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: -8px;
+  }
+  .contact-row-arrow {
+    grid-row: 1 / 3;
+    grid-column: 3;
+  }
+  .footer {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    padding-bottom: 110px; /* room for the music player */
+  }
+  .footer-mid {
+    text-align: left;
+  }
+  .footer-top {
+    justify-self: start;
+  }
+}
+
+.finale .annot {
+  margin-bottom: calc(-1 * clamp(8px, 2vh, 20px));
+}
+
+@media (max-width: 359px) {
+  .endcard-label {
+    letter-spacing: 0.3em;
+    margin-right: -0.3em;
+  }
+}

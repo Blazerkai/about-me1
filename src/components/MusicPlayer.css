@@ -1,0 +1,266 @@
+.mp {
+  transition: opacity 1s var(--ease-out), translate 1s var(--ease-out);
+  position: fixed;
+  right: clamp(16px, 2.2vw, 28px);
+  bottom: clamp(16px, 2.2vw, 28px);
+  z-index: var(--z-player);
+  display: grid;
+  justify-items: end;
+  gap: 12px;
+}
+
+/* ---------- Collapsed control ---------- */
+.mp-toggle {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--text);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: inset 0 0 0 1px var(--glass-edge), 0 14px 34px -14px var(--glass-shade);
+  transition: transform 0.4s var(--ease-out), background-color 0.3s;
+}
+.mp-toggle:hover {
+  transform: scale(1.06);
+}
+.mp-toggle:active {
+  transform: scale(0.96);
+}
+.mp-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  rotate: -90deg;
+  fill: none;
+  stroke-width: 1.5;
+}
+.mp-ring circle {
+  stroke: transparent;
+}
+.mp-ring .mp-ring-fill {
+  stroke: var(--accent);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.5s linear;
+}
+
+.mp-eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+}
+.mp-eq span {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--text);
+  transform-origin: bottom;
+  transform: scaleY(0.28);
+  transition: transform 0.4s var(--ease-out);
+}
+.mp-eq span:nth-child(2) { transform: scaleY(0.55); }
+.mp-eq span:nth-child(3) { transform: scaleY(0.4); }
+.mp[data-playing='true'] .mp-eq span {
+  background: var(--accent);
+  animation: mp-eq 1s ease-in-out infinite;
+}
+.mp[data-playing='true'] .mp-eq span:nth-child(2) { animation-duration: 0.8s; animation-delay: -0.3s; }
+.mp[data-playing='true'] .mp-eq span:nth-child(3) { animation-duration: 1.2s; animation-delay: -0.6s; }
+.mp[data-playing='true'] .mp-eq span:nth-child(4) { animation-duration: 0.9s; animation-delay: -0.15s; }
+@keyframes mp-eq {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+}
+
+/* ---------- Expanded panel ---------- */
+.mp-panel {
+  width: 340px;
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 20px;
+  color: var(--text);
+  /* Slag glass: the Spotify embed inside is dark, so the panel is too. */
+  background: rgb(61 61 61 / 0.9);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: inset 0 0 0 1px var(--line-strong), inset 0 1px 0 rgb(196 227 38 / 0.5), 0 30px 80px -24px rgb(28 28 28 / 0.5);
+  transform-origin: 100% 100%;
+  transition: opacity 0.35s var(--ease-out), transform 0.5s var(--ease-out), visibility 0.5s;
+}
+.mp-panel[hidden] {
+  display: none;
+}
+.mp[data-open='false'] .mp-panel {
+  opacity: 0;
+  transform: translateY(12px) scale(0.94);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.mp-head {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 14px;
+  align-items: center;
+}
+.mp-art {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.mp-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mp-art-fallback {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 30% 30%, var(--accent), transparent 60%), linear-gradient(135deg, var(--stone), var(--slag));
+}
+.mp-titles {
+  min-width: 0;
+}
+.mp-kicker {
+  color: var(--accent-text);
+  font-size: 0.62rem;
+}
+.mp-title {
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mp-sub {
+  color: var(--text-2);
+  font-size: 0.82rem;
+}
+.mp-close {
+  align-self: start;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--text-2);
+  transition: background-color 0.3s, color 0.3s;
+}
+.mp-close:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.mp-controls {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+}
+.mp-play {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--text);
+  color: var(--bg);
+  transition: background-color 0.3s, transform 0.3s var(--ease-out);
+}
+.mp-play:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.mp-play:active {
+  transform: scale(0.94);
+}
+.mp-play:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.mp-progress {
+  display: grid;
+  gap: 6px;
+}
+.mp-bar {
+  position: relative;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--line-strong);
+  overflow: hidden;
+}
+.mp-bar span {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s linear;
+}
+.mp-time {
+  font-size: 0.66rem;
+  color: var(--text-3);
+}
+.mp-spotify {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--lichen);
+  transition: background-color 0.3s;
+}
+.mp-spotify:hover {
+  background: var(--surface-2);
+}
+
+.mp-embed {
+  position: relative;
+  min-height: 80px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.mp-embed-host iframe {
+  display: block;
+  border: 0;
+  border-radius: 12px;
+}
+.mp-embed-skeleton {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: linear-gradient(90deg, var(--surface) 0%, var(--surface-2) 50%, var(--surface) 100%);
+  background-size: 200% 100%;
+  animation: mp-shimmer 1.4s linear infinite;
+}
+@keyframes mp-shimmer {
+  to { background-position: -200% 0; }
+}
+.mp-note {
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--text-3);
+}
+
+@media (max-width: 899px) {
+  .mp-panel {
+    width: calc(100vw - 32px);
+  }
+}
+
+/* Held back during the opening film. */
+html.intro-hold .mp {
+  opacity: 0;
+  translate: 0 24px;
+  pointer-events: none;
+}

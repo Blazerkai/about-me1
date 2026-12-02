@@ -1,0 +1,246 @@
+.journey {
+  padding-top: clamp(100px, 18vh, 220px);
+}
+.journey:focus {
+  outline: none;
+}
+
+.journey-heading {
+  font-weight: 720;
+  font-stretch: 125%;
+  font-size: clamp(2.6rem, 7vw, 7.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+.journey-sub {
+  max-width: 34ch;
+  margin-top: 24px;
+  color: var(--text-2);
+  font-size: 1.05rem;
+}
+
+.chapter-year {
+  position: relative;
+  font-weight: 760;
+  font-stretch: 125%;
+  font-size: clamp(5rem, 14vw, 15rem);
+  line-height: 0.85;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+}
+.chapter-year-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--text) 40%, transparent);
+}
+.chapter-year-fill {
+  position: absolute;
+  inset: 0;
+  color: var(--text);
+}
+.chapter-now .chapter-year-fill {
+  color: var(--text);
+  /* "Now" carries the lichen: a marker stroke under the word. */
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 88% / 100% 0.22em;
+}
+.chapter-body {
+  display: grid;
+  gap: 12px;
+  max-width: 36ch;
+}
+.chapter-tag {
+  color: var(--accent-text);
+}
+.chapter-title {
+  font-size: clamp(1.4rem, 2vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.chapter-detail {
+  color: var(--text-2);
+}
+
+.now-grid {
+  max-width: none;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+.now-card {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 22px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-edge), 0 24px 60px -32px var(--glass-shade);
+  color: var(--slag);
+  --text: var(--slag);
+  --text-2: #4e5053;
+  --text-3: #55575a;
+  --accent-text: #556409;
+}
+.now-label {
+  color: var(--text-3);
+}
+.now-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+.now-result {
+  display: block;
+  font-size: 2.8rem;
+  font-weight: 760;
+  font-stretch: 120%;
+  letter-spacing: -0.04em;
+  color: var(--accent-text);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.now-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  color: var(--text-2);
+  font-size: 0.95rem;
+}
+.now-meta span {
+  color: var(--text-3);
+}
+.now-detail {
+  color: var(--text-2);
+  font-size: 0.92rem;
+}
+.now-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent-text);
+  font-weight: 550;
+}
+/* Off the keyboard: the activity fills the card in big, bold type. */
+.now-card-feature {
+  container-type: inline-size;
+}
+.now-card-feature .now-list {
+  align-self: end;
+}
+.now-big {
+  display: grid;
+  font-weight: 800;
+  font-stretch: 125%;
+  font-size: 33cqi;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+.now-card-feature .now-big span {
+  display: block;
+  /* beat the small-print .now-list span rule */
+  font: inherit;
+  color: inherit;
+}
+.now-card-feature .now-list li > span {
+  font-size: 1rem;
+  font-weight: 400;
+}
+.now-card-feature {
+  grid-template-rows: auto 1fr;
+}
+.now-list {
+  display: grid;
+  gap: 8px;
+}
+.now-list li {
+  display: grid;
+  font-weight: 550;
+}
+.now-list span {
+  font-weight: 400;
+  color: var(--text-2);
+  font-size: 0.92rem;
+}
+
+/* ---------- Desktop: horizontal chapters ---------- */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .journey-pin {
+    position: relative;
+    height: 100svh;
+    overflow: hidden;
+  }
+  .journey-track {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    width: max-content;
+    padding-inline: var(--gutter) 10vw;
+    padding-top: var(--nav-h);
+    will-change: transform;
+  }
+  .journey-intro {
+    width: 38vw;
+    flex-shrink: 0;
+    padding-right: 6vw;
+  }
+  .journey-chapters {
+    display: flex;
+    align-items: center;
+    gap: 7vw;
+  }
+  .chapter {
+    width: 44vw;
+    display: grid;
+    gap: 28px;
+  }
+  .chapter-now {
+    width: 64vw;
+  }
+  .journey-rail {
+    position: absolute;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: 36px;
+    height: 1px;
+    background: var(--line-strong);
+  }
+  .journey-rail span {
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    transform-origin: left;
+  }
+}
+
+/* ---------- Phones and reduced motion: a vertical rail ---------- */
+@media (max-width: 899px), (prefers-reduced-motion: reduce) {
+  .journey-track {
+    padding-inline: var(--gutter);
+  }
+  .journey-intro {
+    padding-bottom: 64px;
+  }
+  .journey-chapters {
+    display: grid;
+    gap: 72px;
+    border-left: 1px solid var(--line-strong);
+    padding-left: 22px;
+  }
+  .chapter {
+    display: grid;
+    gap: 16px;
+  }
+  .chapter-year {
+    font-size: clamp(4rem, 22vw, 7rem);
+  }
+  .journey-rail {
+    display: none;
+  }
+}
+
+.journey-intro .annot {
+  margin-bottom: 22px;
+}

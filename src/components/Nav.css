@@ -1,0 +1,281 @@
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: var(--z-nav);
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-inline: var(--gutter);
+  transition: transform 0.9s var(--ease-out), opacity 0.9s var(--ease-out), background-color 0.4s, border-color 0.4s;
+  border-bottom: 1px solid transparent;
+}
+.nav {
+  color: var(--text);
+}
+/* The bar turns to frosted glass once the page moves under it, re-toned for
+   whichever chapter it is floating over (html[data-tone]). */
+.nav.is-scrolled {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  border-bottom-color: var(--glass-edge);
+}
+.nav.is-hidden {
+  transform: translateY(-100%);
+}
+/* Keyboard focus must never land on a link the visitor cannot see. */
+.nav.is-hidden:focus-within {
+  transform: none;
+}
+/* The header (with Close) sits above the open menu. */
+html.menu-open .nav {
+  z-index: calc(var(--z-menu) + 1);
+  transform: none;
+  background: transparent;
+  border-bottom-color: transparent;
+  backdrop-filter: none;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 36px);
+  min-width: 0;
+}
+.nav-brand {
+  display: inline-flex;
+  gap: 0.4em;
+  font-weight: 650;
+  font-stretch: 115%;
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.nav-brand-last {
+  color: var(--text-3);
+  transition: color 0.3s;
+}
+.nav-brand:hover .nav-brand-last {
+  color: var(--text);
+}
+
+/* Scene readout: which part of the film you are in. */
+.nav-scene {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-3);
+  font-size: 0.68rem;
+  line-height: 1.2;
+}
+.nav-scene-mask {
+  display: inline-block;
+  overflow: clip;
+  padding-block: 2px;
+}
+.nav-scene-mask > span {
+  display: inline-block;
+}
+.nav-scene-mask:first-child {
+  color: var(--accent-text);
+}
+.nav-scene-dash {
+  width: 18px;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+/* Page progress: a hairline along the bottom of the bar. */
+.nav-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  pointer-events: none;
+}
+.nav-progress span {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--accent) 70%);
+  opacity: 0.7;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.nav-links ul {
+  display: flex;
+  gap: clamp(20px, 3vw, 44px);
+}
+.nav-link {
+  position: relative;
+  display: inline-block;
+  padding-block: 6px;
+  font-size: 0.9rem;
+  color: var(--text-2);
+  transition: color 0.3s;
+}
+/* The label rolls up through a mask and a second copy arrives from below. */
+.nav-link-roll {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+  line-height: 1.4;
+}
+.nav-link-text {
+  position: relative;
+  display: inline-block;
+  transition: translate 0.6s var(--ease-out);
+}
+.nav-link-text::after {
+  content: attr(data-label);
+  position: absolute;
+  left: 0;
+  top: 100%;
+}
+.nav-link:hover .nav-link-text {
+  translate: 0 -100%;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s var(--ease-out);
+}
+.nav-link:hover,
+.nav-link[aria-current='true'] {
+  color: var(--text);
+}
+.nav-link:hover::after,
+.nav-link[aria-current='true']::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.nav-menu-btn {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  position: relative;
+  z-index: calc(var(--z-menu) + 1);
+}
+.nav-menu-icon {
+  position: relative;
+  width: 14px;
+  height: 8px;
+}
+.nav-menu-icon::before,
+.nav-menu-icon::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.4s var(--ease-out), top 0.4s var(--ease-out);
+}
+.nav-menu-icon::before { top: 0; }
+.nav-menu-icon::after { top: 6.5px; }
+.nav-menu-icon[data-open='true']::before { top: 3.25px; transform: rotate(45deg); }
+.nav-menu-icon[data-open='true']::after { top: 3.25px; transform: rotate(-45deg); }
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-menu);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--nav-h) + 32px) var(--gutter) 40px;
+  background: var(--slag);
+  color: var(--text);
+}
+.menu:not([data-open='true']) {
+  visibility: hidden;
+}
+.menu-links {
+  display: grid;
+  gap: 4px;
+}
+.menu-link {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-size: clamp(2.2rem, 11.5vw, 4.5rem);
+  font-weight: 700;
+  font-stretch: 112%;
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+.menu-index {
+  color: var(--accent-text);
+  font-size: 0.75rem;
+}
+.menu-mask {
+  display: inline-block;
+  overflow: clip;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.menu-link-inner {
+  display: inline-block;
+  transition: font-stretch 0.7s var(--ease-out), color 0.3s;
+}
+.menu-link:hover .menu-link-inner,
+.menu-link:focus-visible .menu-link-inner {
+  font-stretch: 125%;
+  color: var(--accent-text);
+}
+.menu-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+}
+.menu-social {
+  color: var(--text-2);
+}
+
+@media (max-width: 899px) {
+  :root {
+    --nav-h: 60px;
+  }
+  .nav-links {
+    display: none;
+  }
+  .nav-scene-dash {
+    display: none;
+  }
+  .nav-menu-btn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 520px) {
+  .nav-scene {
+    display: none;
+  }
+}
+
+/* Held back during the opening film, then lowered into place. */
+.nav {
+  opacity: 1;
+}
+html.intro-hold .nav {
+  opacity: 0;
+  transform: translateY(-100%);
+}

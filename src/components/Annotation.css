@@ -1,0 +1,21 @@
+.annot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  color: var(--text-3);
+  font-size: 0.66rem;
+}
+.annot-index {
+  color: var(--accent-text);
+}
+.annot-rule {
+  width: clamp(28px, 4vw, 64px);
+  height: 1px;
+  background: var(--line-strong);
+  transform-origin: left;
+}
+.annot-sep {
+  margin-right: 12px;
+  color: var(--line-strong);
+}

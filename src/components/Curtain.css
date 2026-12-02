@@ -1,0 +1,38 @@
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-menu) + 2);
+  display: grid;
+  place-content: end start;
+  gap: 14px;
+  padding: var(--gutter);
+  padding-bottom: clamp(40px, 10vh, 110px);
+  background: var(--slag);
+  color: var(--text);
+  visibility: hidden;
+  pointer-events: none;
+}
+/* A hairline of ember on the leading edge of the wipe. */
+.curtain::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0.6;
+}
+.curtain-index {
+  color: var(--accent-text);
+}
+.curtain-word {
+  font-weight: 760;
+  font-stretch: 125%;
+  font-size: clamp(3.2rem, 13vw, 14rem);
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+.curtain-word > div {
+  padding-block: 0.08em;
+  margin-block: -0.08em;
+}

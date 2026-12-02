@@ -1,0 +1,118 @@
+/*
+ * Design tokens.
+ *
+ * Brand palette (four colours, used in these proportions by area):
+ *   Alpine Ice    #EBECEE  ~35%  the page itself, and the frosted glass
+ *   Volcanic Slag #3D3D3D  ~25%  ink on light chapters, ground of dark ones
+ *   Summit Stone  #8A8C8F  ~25%  the mid-tone chapters and quiet structure
+ *   Lichen Green  #C4E326  the rest: one chapter and every finishing accent
+ *
+ * The page is told in colour chapters (see SECTION_TONE in lib/world.ts).
+ * Every section declares data-tone; each tone redefines the same semantic
+ * tokens below, so components only ever use --text, --line, --accent...
+ * and re-colour themselves for whichever chapter they sit in.
+ *
+ * Contrast (WCAG AA): --text and --text-2 pass 4.5:1 on their chapter.
+ * Summit Stone is too mid-tone to carry body text in either light or dark
+ * type, so stone chapters set their text on frosted ice glass (.glass).
+ *
+ * Shape rule: panels, images and plates are square (0 radius); interactive
+ * controls (buttons, chips, the music player) are full pills or circles.
+ */
+:root {
+  --ice: #ebecee;
+  --slag: #3d3d3d;
+  --stone: #8a8c8f;
+  --lichen: #c4e326;
+
+  --font-sans: 'Mona Sans Variable', 'Mona Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --gutter: clamp(16px, 4vw, 56px);
+  --max: 1440px;
+  --nav-h: 68px;
+
+  /* z-index scale: one place, no magic numbers elsewhere.
+     Chapter grounds (-2) sit under the transparent WebGL world (-1), which
+     sits under the content (auto). */
+  --z-ground: -2;
+  --z-world: -1;
+  --z-content: 1;
+  --z-nav: 50;
+  --z-player: 60;
+  --z-menu: 70;
+  --z-grain: 80;
+  --z-cursor: 90;
+  --z-preloader: 100;
+
+  color-scheme: light;
+}
+
+/* ---------- Chapter tones ---------- */
+:root,
+[data-tone='ice'] {
+  --bg: var(--ice);
+  --text: var(--slag);
+  --text-2: #4e5053;
+  --text-3: #626468;
+  --line: rgb(61 61 61 / 0.13);
+  --line-strong: rgb(61 61 61 / 0.26);
+  --accent: var(--lichen);
+  --accent-ink: var(--slag);
+  /* Lichen itself is too light to read as text on ice; this is its deep shade. */
+  --accent-text: #556409;
+  --accent-soft: rgb(196 227 38 / 0.28);
+  --glass: rgb(255 255 255 / 0.5);
+  --glass-edge: rgb(255 255 255 / 0.85);
+  --glass-shade: rgb(61 61 61 / 0.1);
+}
+[data-tone='slag'] {
+  --bg: var(--slag);
+  --text: var(--ice);
+  --text-2: #c6c8cb;
+  --text-3: #a9abaf;
+  --line: rgb(235 236 238 / 0.12);
+  --line-strong: rgb(235 236 238 / 0.26);
+  --accent: var(--lichen);
+  --accent-ink: var(--slag);
+  --accent-text: var(--lichen);
+  --accent-soft: rgb(196 227 38 / 0.14);
+  --glass: rgb(235 236 238 / 0.07);
+  --glass-edge: rgb(235 236 238 / 0.18);
+  --glass-shade: rgb(0 0 0 / 0.28);
+}
+[data-tone='stone'] {
+  --bg: var(--stone);
+  --text: #1c1c1c;
+  --text-2: #1f1f1f;
+  --text-3: #262626;
+  --line: rgb(28 28 28 / 0.16);
+  --line-strong: rgb(28 28 28 / 0.32);
+  --accent: var(--lichen);
+  --accent-ink: var(--slag);
+  --accent-text: #1c1c1c;
+  --accent-soft: rgb(196 227 38 / 0.4);
+  /* Frosted ice: dense enough that slag body text passes AA on top of stone. */
+  --glass: rgb(235 236 238 / 0.62);
+  --glass-edge: rgb(255 255 255 / 0.75);
+  --glass-shade: rgb(28 28 28 / 0.16);
+}
+[data-tone='lichen'] {
+  --bg: var(--lichen);
+  --text: var(--slag);
+  --text-2: var(--slag);
+  --text-3: #3f4a0d;
+  --line: rgb(61 61 61 / 0.2);
+  --line-strong: rgb(61 61 61 / 0.4);
+  /* On the green chapter the roles swap: slag becomes the accent fill. */
+  --accent: var(--slag);
+  --accent-ink: var(--lichen);
+  --accent-text: var(--slag);
+  --accent-soft: rgb(61 61 61 / 0.1);
+  --glass: rgb(235 236 238 / 0.38);
+  --glass-edge: rgb(255 255 255 / 0.7);
+  --glass-shade: rgb(61 61 61 / 0.14);
+}

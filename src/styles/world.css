@@ -1,0 +1,15 @@
+/* The WebGL world: a transparent layer of ink between the chapter grounds and
+   the content. Without WebGL the chapters simply stand on their own. */
+.world-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100lvh;
+  z-index: var(--z-world);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.6s var(--ease-out);
+}
+.world-canvas.is-ready {
+  opacity: 1;
+}

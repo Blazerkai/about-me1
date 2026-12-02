@@ -1,0 +1,104 @@
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-preloader);
+  clip-path: inset(0% 0% 0% 0%);
+}
+/* The short version is a solid curtain; the film lets the world show through its veil. */
+.intro-quick,
+.intro-none {
+  background: var(--bg);
+}
+
+.intro-veil {
+  position: absolute;
+  inset: 0;
+  /* The opening frame is the hero's own deep slag, so the handoff has no seam. */
+  background: #151515;
+}
+
+/* The tiny card in the middle of the black frame: the first piece of typography. */
+.intro-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(300px, calc(100vw - 2 * var(--gutter)));
+  translate: -50% -50%;
+  display: grid;
+  gap: 12px;
+  overflow: clip;
+}
+.intro-label {
+  text-align: center;
+  color: var(--text);
+  letter-spacing: 0.42em;
+  margin-right: -0.42em; /* tracking adds space after the last glyph; keep it optically centred */
+  font-size: 0.68rem;
+}
+.intro-rule {
+  position: relative;
+  display: block;
+  height: 1px;
+  background: var(--line-strong);
+}
+.intro-rule span {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.intro-meta {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-3);
+  font-size: 0.62rem;
+}
+
+.intro-skip {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(20px, 5vh, 48px);
+  translate: -50% 0;
+  opacity: 0;
+  color: var(--text-3);
+  font-size: 0.62rem;
+  white-space: nowrap;
+}
+
+/* The intro's copy of the hero title. Positioned by script over the real one. */
+.intro-name {
+  position: fixed;
+  visibility: hidden;
+  pointer-events: none;
+}
+.intro-name .hero-line {
+  position: absolute;
+  will-change: auto; /* let the browser re-raster crisply as the block scales */
+}
+.intro-l1 {
+  perspective: 900px;
+}
+.intro-l1 > div {
+  will-change: transform, opacity;
+}
+
+html.intro-failed .intro {
+  display: none;
+}
+
+html.is-loading {
+  overflow: hidden;
+}
+/* While the copy is on screen the real title waits, invisible, in its final place. */
+html.intro-hold .hero-name {
+  visibility: hidden;
+}
+
+/* The tracked name is wider than the card on the narrowest phones. */
+@media (max-width: 359px) {
+  .intro-label {
+    letter-spacing: 0.3em;
+    margin-right: -0.3em;
+  }
+}
